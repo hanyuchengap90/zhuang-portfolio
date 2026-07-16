@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计作品 · 庄志城</title>
+    <meta name="description" content="庄志城的建筑与室内设计作品。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230C0C0C'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' font-family='Arial' font-weight='800' fill='%23D7E2EA'%3EZ%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css?v=20260716-thumbs" />
+  </head>
+  <body class="inner-page">
+    <header class="site-nav inner-nav liquid-glass">
+      <nav class="site-nav-links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a class="active" href="./design.html">设计作品</a>
+        <a href="./ai.html">AI 产品</a>
+        <a href="./about.html">个人简介</a>
+      </nav>
+    </header>
+
+    <main id="top" class="projects-section page-content">
+      <header class="page-masthead">
+        <p class="eyebrow">Architecture / Interior</p>
+        <h1>Design Work</h1>
+        <p>全案项目设计作品集</p>
+      </header>
+
+      <section class="work-library" aria-label="完整作品集">
+        <div class="library-heading filters-only">
+          <div class="filter-bar" role="list" aria-label="作品筛选"></div>
+        </div>
+        <div class="work-grid" id="workGrid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" type="button" aria-label="关闭作品预览">×</button>
+      <button class="lightbox-nav prev" type="button" aria-label="上一张">‹</button>
+      <div class="lightbox-main">
+        <figure><img id="lightboxImage" alt="" /><figcaption id="lightboxCaption"></figcaption></figure>
+        <div class="lightbox-thumbnails" id="lightboxThumbnails" aria-label="项目图片预览"></div>
+      </div>
+      <button class="lightbox-nav next" type="button" aria-label="下一张">›</button>
+    </div>
+
+    <a class="back-to-top" href="#top" aria-label="回到顶部"><span aria-hidden="true">↑</span></a>
+    <script src="./script.js?v=20260716-thumbs"></script>
+  </body>
+</html>

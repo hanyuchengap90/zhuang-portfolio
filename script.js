@@ -110,24 +110,19 @@ const projectStack = document.querySelector("#projectStack");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightboxImage");
 const lightboxCaption = document.querySelector("#lightboxCaption");
-const zoomToggle = document.querySelector('[data-zoom="toggle"]');
+const lightboxThumbnails = document.querySelector("#lightboxThumbnails");
 let activeFilter = "全部";
 let activeIndex = 0;
 let activeImageIndex = 0;
 let currentWorks = [...works];
 let lightboxWorks = [...works];
-let isZoomed = false;
-let isDragging = false;
-let didDrag = false;
-let dragStart = { x: 0, y: 0 };
-let pan = { x: 0, y: 0 };
-let lightboxTimer = null;
 
 function assetPath(imageId, suffix = "") {
   return `./public/assets/projects/${imageId}${suffix}.webp`;
 }
 
 function renderFilters() {
+  if (!filterBar) return;
   filterBar.innerHTML = filters
     .map(
       (filter) =>
@@ -137,6 +132,7 @@ function renderFilters() {
 }
 
 function renderWorks() {
+  if (!workGrid) return;
   currentWorks = activeFilter === "全部" ? [...works] : works.filter((work) => work.category === activeFilter);
   workGrid.innerHTML = currentWorks
     .map(
@@ -145,7 +141,7 @@ function renderWorks() {
           <img src="${assetPath(work.images[0], "-thumb")}" alt="${work.title}" loading="lazy" />
           <figcaption>
             <h3>${work.titleEn}</h3>
-            <p>${work.title} / ${work.category} / ${work.note}</p>
+            <p>${work.title} / ${work.category}</p>
           </figcaption>
         </figure>
       `,
@@ -154,6 +150,7 @@ function renderWorks() {
 }
 
 function renderTimeline() {
+  if (!timeline) return;
   timeline.innerHTML = experiences
     .map(
       (item) => `
@@ -170,6 +167,7 @@ function renderTimeline() {
 }
 
 function renderProjectStack() {
+  if (!projectStack) return;
   projectStack.innerHTML = featuredProjects
     .map((work, index) => {
       const number = String(index + 1).padStart(2, "0");
@@ -206,6 +204,7 @@ function renderProjectStack() {
 
 function renderMarquee() {
   const rows = document.querySelectorAll(".marquee-row");
+  if (rows.length < 2) return;
   const firstRow = works.slice(0, 6).flatMap((work) => work.images.slice(0, 2));
   const secondRow = works.slice(6).flatMap((work) => work.images.slice(0, 2));
   [firstRow, secondRow].forEach((images, rowIndex) => {
@@ -228,69 +227,40 @@ function openLightbox(index, source = currentWorks, imageIndex = 0) {
   showActiveImage();
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
-  startLightboxAutoplay();
 }
 
 function showActiveImage() {
-  resetZoom();
   const work = lightboxWorks[activeIndex];
   const imageId = work.images[activeImageIndex];
   lightboxImage.src = assetPath(imageId);
   lightboxImage.alt = work.title;
   lightboxCaption.textContent = `${work.title} - ${work.category} - ${work.note} - ${activeImageIndex + 1} / ${work.images.length}`;
+  lightboxThumbnails.innerHTML = work.images
+    .map(
+      (thumbId, index) => `
+        <button
+          class="lightbox-thumb ${index === activeImageIndex ? "active" : ""}"
+          type="button"
+          data-lightbox-thumb="${index}"
+          aria-label="查看${work.title}第${index + 1}张图片"
+        >
+          <img src="${assetPath(thumbId, "-thumb")}" alt="" />
+        </button>
+      `,
+    )
+    .join("");
 }
 
 function closeLightbox() {
   lightbox.hidden = true;
   lightboxImage.removeAttribute("src");
   document.body.style.overflow = "";
-  stopLightboxAutoplay();
-  resetZoom();
 }
 
 function moveLightbox(direction) {
   const work = lightboxWorks[activeIndex];
   activeImageIndex = (activeImageIndex + direction + work.images.length) % work.images.length;
   showActiveImage();
-}
-
-function startLightboxAutoplay() {
-  stopLightboxAutoplay();
-  lightboxTimer = window.setInterval(() => {
-    if (lightbox.hidden || isZoomed) return;
-    moveLightbox(1);
-  }, 3200);
-}
-
-function stopLightboxAutoplay() {
-  if (!lightboxTimer) return;
-  window.clearInterval(lightboxTimer);
-  lightboxTimer = null;
-}
-
-function applyZoom() {
-  lightbox.classList.toggle("zoomed", isZoomed);
-  lightboxImage.style.setProperty("--zoom", isZoomed ? "2.2" : "1");
-  lightboxImage.style.setProperty("--pan-x", `${pan.x}px`);
-  lightboxImage.style.setProperty("--pan-y", `${pan.y}px`);
-  zoomToggle.textContent = isZoomed ? "退出放大" : "放大查看";
-}
-
-function resetZoom() {
-  isZoomed = false;
-  isDragging = false;
-  didDrag = false;
-  pan = { x: 0, y: 0 };
-  if (!lightboxImage) return;
-  applyZoom();
-}
-
-function toggleZoom() {
-  isZoomed = !isZoomed;
-  if (!isZoomed) {
-    pan = { x: 0, y: 0 };
-  }
-  applyZoom();
 }
 
 function setupReveal() {
@@ -330,80 +300,61 @@ function handleScrollEffects() {
   updateProjectStack();
 }
 
-filterBar.addEventListener("click", (event) => {
-  const button = event.target.closest(".filter-button");
-  if (!button) return;
-  activeFilter = button.dataset.filter;
-  renderFilters();
-  renderWorks();
-});
+if (filterBar) {
+  filterBar.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-button");
+    if (!button) return;
+    activeFilter = button.dataset.filter;
+    renderFilters();
+    renderWorks();
+  });
+}
 
-workGrid.addEventListener("click", (event) => {
-  const card = event.target.closest(".work-card");
-  if (!card) return;
-  openLightbox(Number(card.dataset.index), currentWorks);
-});
+if (workGrid) {
+  workGrid.addEventListener("click", (event) => {
+    const card = event.target.closest(".work-card");
+    if (!card) return;
+    openLightbox(Number(card.dataset.index), currentWorks);
+  });
 
-workGrid.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  const card = event.target.closest(".work-card");
-  if (!card) return;
-  event.preventDefault();
-  openLightbox(Number(card.dataset.index), currentWorks);
-});
+  workGrid.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target.closest(".work-card");
+    if (!card) return;
+    event.preventDefault();
+    openLightbox(Number(card.dataset.index), currentWorks);
+  });
+}
 
-projectStack.addEventListener("click", (event) => {
-  const target = event.target.closest("[data-featured-index]");
-  if (!target) return;
-  const featuredIndex = Number(target.dataset.featuredIndex);
-  const imageIndex = Number(target.dataset.imageIndex || 0);
-  openLightbox(featuredIndex, featuredProjects, imageIndex);
-});
+if (projectStack) {
+  projectStack.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-featured-index]");
+    if (!target) return;
+    const featuredIndex = Number(target.dataset.featuredIndex);
+    const imageIndex = Number(target.dataset.imageIndex || 0);
+    openLightbox(featuredIndex, featuredProjects, imageIndex);
+  });
+}
 
-lightbox.addEventListener("click", (event) => {
-  if (event.target.matches(".lightbox-close")) closeLightbox();
-  if (event.target.matches(".prev")) moveLightbox(-1);
-  if (event.target.matches(".next")) moveLightbox(1);
-  if (event.target.matches('[data-zoom="toggle"]')) toggleZoom();
-  if (event.target.matches('[data-zoom="reset"]')) resetZoom();
-  if (event.target === lightboxImage && !didDrag) toggleZoom();
-  didDrag = false;
-  if (event.target === lightbox) closeLightbox();
-});
-
-lightboxImage.addEventListener("pointerdown", (event) => {
-  if (!isZoomed) return;
-  isDragging = true;
-  didDrag = false;
-  dragStart = { x: event.clientX - pan.x, y: event.clientY - pan.y };
-  lightboxImage.setPointerCapture(event.pointerId);
-});
-
-lightboxImage.addEventListener("pointermove", (event) => {
-  if (!isDragging || !isZoomed) return;
-  pan = {
-    x: event.clientX - dragStart.x,
-    y: event.clientY - dragStart.y,
-  };
-  didDrag = Math.abs(pan.x) > 4 || Math.abs(pan.y) > 4;
-  applyZoom();
-});
-
-lightboxImage.addEventListener("pointerup", () => {
-  isDragging = false;
-});
-
-lightboxImage.addEventListener("pointercancel", () => {
-  isDragging = false;
-});
+if (lightbox && lightboxImage) {
+  lightbox.addEventListener("click", (event) => {
+    if (event.target.matches(".lightbox-close")) closeLightbox();
+    if (event.target.matches(".prev")) moveLightbox(-1);
+    if (event.target.matches(".next")) moveLightbox(1);
+    const thumbnail = event.target.closest("[data-lightbox-thumb]");
+    if (thumbnail) {
+      activeImageIndex = Number(thumbnail.dataset.lightboxThumb);
+      showActiveImage();
+    }
+    if (event.target === lightbox) closeLightbox();
+  });
+}
 
 document.addEventListener("keydown", (event) => {
-  if (lightbox.hidden) return;
+  if (!lightbox || lightbox.hidden) return;
   if (event.key === "Escape") closeLightbox();
   if (event.key === "ArrowLeft") moveLightbox(-1);
   if (event.key === "ArrowRight") moveLightbox(1);
-  if (event.key === "+" || event.key === "=") toggleZoom();
-  if (event.key === "0") resetZoom();
 });
 
 document.addEventListener("contextmenu", (event) => {
