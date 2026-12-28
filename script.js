@@ -102,8 +102,6 @@ const featuredProjects = [
   works[9],
 ];
 
-const filters = ["全部", ...new Set(works.map((work) => work.category))];
-const filterBar = document.querySelector(".filter-bar");
 const workGrid = document.querySelector("#workGrid");
 const timeline = document.querySelector("#timeline");
 const projectStack = document.querySelector("#projectStack");
@@ -111,42 +109,33 @@ const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightboxImage");
 const lightboxCaption = document.querySelector("#lightboxCaption");
 const lightboxThumbnails = document.querySelector("#lightboxThumbnails");
-let activeFilter = "全部";
 let activeIndex = 0;
 let activeImageIndex = 0;
-let currentWorks = [...works];
 let lightboxWorks = [...works];
 
 function assetPath(imageId, suffix = "") {
   return `./public/assets/projects/${imageId}${suffix}.webp`;
 }
 
-function renderFilters() {
-  if (!filterBar) return;
-  filterBar.innerHTML = filters
-    .map(
-      (filter) =>
-        `<button class="filter-button ${filter === activeFilter ? "active" : ""}" type="button" data-filter="${filter}">${filter}</button>`,
-    )
-    .join("");
-}
-
 function renderWorks() {
   if (!workGrid) return;
-  currentWorks = activeFilter === "全部" ? [...works] : works.filter((work) => work.category === activeFilter);
-  workGrid.innerHTML = currentWorks
-    .map(
-      (work, index) => `
-        <figure class="work-card" data-index="${index}" tabindex="0" role="button" aria-label="查看${work.title}">
-          <img src="${assetPath(work.images[0], "-thumb")}" alt="${work.title}" loading="lazy" />
-          <figcaption>
-            <h3>${work.titleEn}</h3>
-            <p>${work.title} / ${work.category}</p>
-          </figcaption>
-        </figure>
-      `,
-    )
-    .join("");
+  const groups = new Map();
+  works.forEach((work, index) => {
+    if (!groups.has(work.category)) groups.set(work.category, []);
+    groups.get(work.category).push(`
+      <button class="design-card" type="button" data-index="${index}" aria-label="查看${work.title}，共${work.images.length}张">
+        <span class="design-photo"><img src="${assetPath(work.images[0], "-thumb")}" alt="" loading="lazy"></span>
+        <span class="design-copy">
+          <strong>${work.title}</strong>
+          <span class="detail-button">查看作品</span>
+        </span>
+      </button>`);
+  });
+  workGrid.innerHTML = Array.from(groups, ([category, cards]) => `
+    <section class="gallery-group" id="${category === "家装项目" ? "residential" : "commercial"}">
+      <h2>${category}</h2>
+      <div class="design-grid">${cards.join("")}</div>
+    </section>`).join("");
 }
 
 function renderTimeline() {
@@ -220,7 +209,7 @@ function renderMarquee() {
   });
 }
 
-function openLightbox(index, source = currentWorks, imageIndex = 0) {
+function openLightbox(index, source = works, imageIndex = 0) {
   lightboxWorks = source;
   activeIndex = index;
   activeImageIndex = imageIndex;
@@ -234,7 +223,7 @@ function showActiveImage() {
   const imageId = work.images[activeImageIndex];
   lightboxImage.src = assetPath(imageId);
   lightboxImage.alt = work.title;
-  lightboxCaption.textContent = `${work.title} - ${work.category} - ${work.note} - ${activeImageIndex + 1} / ${work.images.length}`;
+  lightboxCaption.textContent = `${work.title} · ${activeImageIndex + 1} / ${work.images.length}`;
   lightboxThumbnails.innerHTML = work.images
     .map(
       (thumbId, index) => `
@@ -300,29 +289,11 @@ function handleScrollEffects() {
   updateProjectStack();
 }
 
-if (filterBar) {
-  filterBar.addEventListener("click", (event) => {
-    const button = event.target.closest(".filter-button");
-    if (!button) return;
-    activeFilter = button.dataset.filter;
-    renderFilters();
-    renderWorks();
-  });
-}
-
 if (workGrid) {
   workGrid.addEventListener("click", (event) => {
-    const card = event.target.closest(".work-card");
+    const card = event.target.closest(".design-card");
     if (!card) return;
-    openLightbox(Number(card.dataset.index), currentWorks);
-  });
-
-  workGrid.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    const card = event.target.closest(".work-card");
-    if (!card) return;
-    event.preventDefault();
-    openLightbox(Number(card.dataset.index), currentWorks);
+    openLightbox(Number(card.dataset.index), works);
   });
 }
 
@@ -364,7 +335,6 @@ document.addEventListener("contextmenu", (event) => {
 window.addEventListener("scroll", handleScrollEffects, { passive: true });
 window.addEventListener("resize", handleScrollEffects);
 
-renderFilters();
 renderWorks();
 renderTimeline();
 renderProjectStack();

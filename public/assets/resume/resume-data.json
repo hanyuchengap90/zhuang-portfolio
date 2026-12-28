@@ -1,0 +1,136 @@
+{
+  "updated": "2026-12-28",
+  "name": "庄志城",
+  "target": "AI 产品与内容创作",
+  "location": "深圳",
+  "education": "华南理工大学 · 建筑学本科 · 2013 年毕业",
+  "wechat": "ap855842",
+  "portfolio": "https://hanyuchengap90.github.io/zhuang-portfolio/",
+  "product": "https://zaojingai.cn/",
+  "summary": "我有建筑与室内设计背景，曾带领 6 人团队完成设计与施工交付。转向 AI 后，我独立主导造境 AI 的产品设计、上线和运营，借助 Codex 完成开发，并把视频创作中的重复操作做成了工具。",
+  "metrics": [
+    {
+      "label": "目前网站注册用户",
+      "value": "300+"
+    },
+    {
+      "label": "网站正式启用时间",
+      "value": "2026年9月"
+    },
+    {
+      "label": "全站月均充值总额",
+      "value": "¥4,000+"
+    }
+  ],
+  "experience": [
+    {
+      "company": "深圳市境城文化创意有限公司",
+      "role": "设计总监",
+      "period": "2019 - 至今",
+      "note": "曾带领 6 人团队完成室内设计与装修交付。负责商务洽谈和设计策划，将业主需求转化为设计方案，协调施工方与供应商解决现场问题。",
+      "resume_note": "曾带领 6 人团队，负责商务洽谈、设计策划及施工协调，推进室内项目交付。"
+    },
+    {
+      "company": "清华大学建筑设计研究院（深圳）",
+      "role": "设计负责人",
+      "period": "2017 - 2019",
+      "note": "负责企业客户的建筑设计项目，围绕客户的使用需求组织方案设计，协调团队推进设计工作。",
+      "resume_note": "负责企业客户的建筑设计项目，梳理客户需求，组织方案设计与团队协作。"
+    },
+    {
+      "company": "北京中外建筑设计有限公司（深圳）",
+      "role": "建筑设计师",
+      "period": "2014 - 2017",
+      "note": "参与建筑方案设计，从使用功能和空间布局出发，推敲设计方案与表达方式。",
+      "resume_note": "参与建筑方案设计，结合使用需求优化空间布局和设计表达。"
+    },
+    {
+      "company": "CCDI 悉地国际（深圳）有限公司",
+      "role": "设计师助理（实习）",
+      "period": "2012 - 2014",
+      "note": "在建筑师指导下参与方案设计，协助团队整理和呈现设计成果。",
+      "resume_note": "协助建筑师推敲设计方案，整理并呈现设计成果。"
+    }
+  ],
+  "content": "我创作并运营「悟空嘲漫」，把消费陷阱和职场困境改编成原创讽刺短剧，让观众从悟空的遭遇里看见自己的生活。",
+  "github": "https://github.com/hanyuchengap90",
+  "tools": "借助 AI 开发了 Gemini 批量出图插件、抖音作品下载器、macOS 备忘工具 Meowmo 和 Obsidian 知识库整理技能。",
+  "yinkezhou": "https://zaojingai.cn/yinkezhou.html",
+  "portal": "让设计师和创意团队用 AI 探索灵感、呈现方案。",
+  "commerce": "帮助品牌和商家用视频展示产品与服务，吸引潜在客户。",
+  "lab": "我在「老韩的AI实验室」策划品牌广告、剧情带货短剧和节日创意短片，也通过工具实测分享 AI 影像的制作方法。",
+  "repositories": [
+    {
+      "name": "Gemini网页批量生产/下载器",
+      "slug": "Gemini-downloader",
+      "description": "在 Gemini 网页端按提示词批量生成图片，也可从历史对话中选图、下载并归档。",
+      "image": "tools/gemini.webp",
+      "image_alt": "雪山风景玻璃相片",
+      "short_name": "Gemini网页插件",
+      "use": "网站批量出图与下载",
+      "platform": "Chrome 扩展",
+      "nav_name": "Gemini",
+      "resume_title": "Gemini 网页插件",
+      "resume_use": "按提示词批量出图并自动编号归档，省去逐条发送、逐张下载和重命名的操作。"
+    },
+    {
+      "name": "抖音博主批量下载器",
+      "slug": "douyin-downloader-desktop",
+      "description": "按博主和发布日期批量保存抖音作品，自动跳过已下载的视频，支持重试失败任务。",
+      "image": "tools/douyin.webp",
+      "image_alt": "城市夜景胶片",
+      "short_name": "抖音视频下载器",
+      "use": "博主作品批量下载",
+      "platform": "Windows 桌面应用",
+      "nav_name": "抖音下载器",
+      "resume_title": "抖音视频下载器",
+      "resume_use": "按博主和日期批量下载视频，自动跳过已有作品，更新素材库时只需补齐缺失内容。"
+    },
+    {
+      "name": "Meowmo",
+      "slug": "Meowmo",
+      "description": "常驻 macOS 菜单栏的轻量备忘工具。在一个浮窗里记录待办、拖动分组、设置提醒。",
+      "image": "tools/meowmo.webp",
+      "image_alt": "佩戴铃铛的琥珀玻璃猫",
+      "short_name": "Meowmo",
+      "use": "macOS系统状态栏备忘录",
+      "platform": "macOS 菜单栏应用",
+      "nav_name": "Meowmo",
+      "resume_title": "Meowmo",
+      "resume_use": "在 macOS 菜单栏直接记录待办、设置提醒，无需离开当前工作窗口。"
+    },
+    {
+      "name": "Obsidian知识库优化整理skills",
+      "slug": "knowledge-base-tidy",
+      "description": "为 Obsidian 知识库设计的 Codex 技能。梳理文档结构，识别重复规则与失效索引，建立可持续维护的写入规范。",
+      "image": "tools/knowledge.webp",
+      "image_alt": "银色节点环绕的紫水晶",
+      "short_name": "Obsidian知识库优化",
+      "use": "知识库优化整理",
+      "platform": "Codex 技能",
+      "nav_name": "Obsidian",
+      "resume_title": "Obsidian 整理技能",
+      "resume_use": "让 Codex 排查重复规则与失效索引，按需分步整理，减少逐篇核对笔记的工作量。"
+    }
+  ],
+  "portal_label": "设计类AI工具聚合平台",
+  "commerce_label": "宣传广告AI制作平台",
+  "growth": "我先在闲鱼用产品原型验证需求，跑通从接单到交付的流程，再通过自媒体分享设计案例，持续吸引新用户。造境 AI 从未投放过广告。",
+  "automation": "商家提供素材、选择成片类型后，系统自动完成脚本、画面、配音和剪辑。统一的制作流程让不同批次的成片保持稳定的风格与节奏。",
+  "tiers": "经济档用宣传广告直接展示产品卖点，适合日常推广。标准档把产品融入人物和情节，用短剧带货。",
+  "collaboration": "我在短剧创作中持续比较前沿模型在叙事、画面和动态表现上的能力边界。根据每部作品的难点，我为语言、图像和视频模型分配任务，自己把握创作方向和成片质量。",
+  "creator_program": "随变 AI 创作计划",
+  "views": "千万级",
+  "lab_direction": "同一款产品，广告要让观众一眼看懂卖点，短剧要让观众相信角色为什么会用它。我从受众和使用场景出发，决定故事如何展开、产品何时出场，再用镜头和声音建立品牌辨识度。",
+  "lab_testing": "我把创意从脚本做到成片，比较不同模型在材质还原、人物表演和镜头衔接上的表现，把有效的做法整理成可复用的制作流程。",
+  "creator_insight": "参与计划期间，我把选题和剪辑放在一起考虑。先判断哪些生活困境能让观众产生共鸣，再调整开场冲突、对白节奏和反转时机，让观众有理由看到最后。",
+  "resume": {
+    "focus": "AI 产品方向",
+    "website": "https://hanyuchengap90.github.io/zhuang-portfolio/index.html",
+    "product": "独立主导产品设计、上线与运营，借助 Codex 完成开发。先在闲鱼用原型验证需求，再通过自媒体持续获客。\n平台从未投放广告，累计注册用户达 {users}，全站月均充值总额达 {recharge}。",
+    "commerce": "商家只需上传素材、选择档位，系统自动完成脚本创作、画面生成、配音和剪辑。\n经济档用低成本宣传片满足日常推广需求，直接展示卖点。标准档面向带货商家，用短剧情节呈现购买理由。",
+    "stories": "运营原创短剧账号，全网累计播放量达{views}，参与抖音官方「{program}」。\n实测前沿模型在叙事、构图和动态表现上的能力边界，按任务选配模型，搭建多 Agent 协作的自动化工作流。\n通过共享知识库串联选题查重、剧本推敲和分镜设计，由我把握创意方向、叙事节奏与成片质量。",
+    "lab": "2026 年 12 月创立账号，已有 2 条宣传广告样片各获 50 万次播放。\n为造境 AI 和引客舟策划内容推广，制作覆盖 8 个行业的 11 支宣传样片，配合操作演示引导商家试用。",
+    "tools": "借助 AI 开发创作自动化与知识管理工具，在 GitHub 上维护 10 个项目仓库。"
+  }
+}
