@@ -1,12 +1,15 @@
 """Generate the resume routes from public, shared resume facts (stdlib only)."""
 import json
+import hashlib
 import sys
 from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 D = json.loads((ROOT / 'public/assets/resume/resume-data.json').read_text())
-PDF = './public/assets/resume/zhuang-zhicheng-resume.pdf'
+PDF_PATH = 'public/assets/resume/zhuang-zhicheng-resume.pdf'
+PDF_VERSION = hashlib.sha256((ROOT / PDF_PATH).read_bytes()).hexdigest()[:12]
+PDF = f'./{PDF_PATH}?v={PDF_VERSION}'
 DOWNLOAD = f'href="{PDF}" download="{e(D["name"])}-AI产品简历.pdf"'
 
 def nav(active):
