@@ -54,12 +54,6 @@ def page(path, title, body, extra='', body_class=''):
 </a>{extra}</body></html>'''
     (ROOT/path).write_text(text)
 
-def metrics():
-    cells = []
-    for metric in D['metrics']:
-        cells.append(f'<div><dt>{e(metric["label"])}</dt><dd>{e(metric["value"])}</dd></div>')
-    return '<dl class="resume-metrics">' + ''.join(cells) + '</dl>'
-
 def feature(href, image, alt, label, title, intro, style=''):
     return f"""<a class="feature {style}" href="{href}" aria-label="{e(title)}，了解详情">
       <img src="./public/assets/{image}" alt="{e(alt)}" loading="lazy">
@@ -141,12 +135,11 @@ page('ai.html', 'AI 项目｜庄志城', f'''
 <section class="resume-section" id="zaojing">
   <div class="case-split product-intro"><div>
     <p class="resume-kicker">{e(D['portal_label'])}</p><h2>造境 AI</h2>
-    <p>{e(D['portal'])}</p>
+    <p>{e(D['portal_detail'])}</p>
     <h3 class="case-question">从需求验证到自然获客</h3>
     <p>{e(D['growth'])}</p>
     <div class="resume-actions"><a class="resume-button primary" href="{D['product']}" target="_blank" rel="noopener">体验造境 AI</a></div>
   </div><img src="./public/assets/brand/zaojing-cover.jpg" alt="造境 AI 建筑空间效果图"></div>
-  {metrics()}
 </section>
 <section class="resume-section case-split" id="video"><div>
   <p class="resume-kicker">{e(D['commerce_label'])}</p><h2>引客舟</h2>
