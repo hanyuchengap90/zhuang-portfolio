@@ -107,7 +107,7 @@ def header():
     pdf.restoreState()
     x = LEFT + 76
     label(x, 61, data['name'], 25, BOLD)
-    label(x, 84, data['education'].split(' · 2013')[0], 9.6, color=MUTED)
+    label(x, 84, data['education'], 9.6, color=MUTED)
     label(RIGHT, 47, data['location'] + '   /   自由职业', 10, color=MUTED, right=True)
     label(RIGHT, 69, '微信  ' + data['wechat'], 11, BOLD, right=True)
     label(RIGHT - 50, 91, '个人网站', 10, color=BLUE, right=True, url=copy['website'])
@@ -116,9 +116,10 @@ def header():
 
 def experience(top):
     for job in data['experience']:
-        label(LEFT, top + 10, job['company'], 10.6, BOLD)
+        label(LEFT, top + 10, job['period'], 9.6, REG, MUTED)
+        label(LEFT + 82, top + 10, job['company'], 10.6, BOLD)
         label(RIGHT, top + 10, job['role'], 10, REG, BLUE, right=True)
-        top = paragraph(top + 16, job['resume_note'], LEFT, 10, 15) + 10
+        top = paragraph(top + 16, job['resume_note'], LEFT + 82, 10, 15) + 10
     return top - 10
 
 
